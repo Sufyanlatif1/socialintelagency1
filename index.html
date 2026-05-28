@@ -1,0 +1,2882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Intel — Digital Experiences That Convert</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg: #080810;
+            --bg-card: #0e0e1a;
+            --bg-card-hover: #121224;
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.35);
+            --secondary: #22d3ee;
+            --secondary-glow: rgba(34, 211, 238, 0.3);
+            --text: #e2e2ed;
+            --text-muted: #8b8ba6;
+            --text-dim: #5c5c78;
+            --border: rgba(255, 255, 255, 0.06);
+            --border-glow: rgba(99, 102, 241, 0.25);
+            --radius: 14px;
+            --radius-sm: 10px;
+            --radius-lg: 20px;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-heading: 'Space Grotesk', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --glass-bg: rgba(14, 14, 26, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            overflow-x: hidden;
+        }
+        body {
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            width: 100%;
+            max-width: 100vw;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e1e35;
+            border-radius: 3px;
+        }
+
+        /* Selection */
+        ::selection {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ===== UTILITY ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .section-padding {
+            padding: 90px 0;
+        }
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 40px 0;
+            }
+            .container {
+                padding: 0 18px;
+            }
+            #projects.section-padding {
+                padding: 36px 0 28px;
+            }
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 26px;
+            border-radius: 50px;
+            font-family: var(--font-body);
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1.5px solid transparent;
+            white-space: nowrap;
+            min-height: 44px;
+            letter-spacing: 0.01em;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 4px 18px var(--primary-glow);
+        }
+        .btn-primary:hover {
+            background: #5457e0;
+            box-shadow: 0 6px 24px rgba(99, 102, 241, 0.5);
+            transform: translateY(-1px);
+        }
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+        .btn-ghost {
+            background: transparent;
+            color: var(--text);
+            border-color: transparent;
+            padding: 8px 16px;
+        }
+        .btn-ghost:hover {
+            color: var(--primary);
+        }
+        .btn-sm {
+            padding: 8px 18px;
+            font-size: 0.85rem;
+            min-height: 38px;
+        }
+        .btn-danger {
+            background: #dc2626;
+            color: #fff;
+            border-color: #dc2626;
+        }
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+        .btn-green {
+            background: #10b981;
+            color: #fff;
+            border-color: #10b981;
+        }
+        .btn-green:hover {
+            background: #059669;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 14px 0;
+            transition: var(--transition);
+        }
+        .navbar.scrolled {
+            background: rgba(8, 8, 16, 0.75);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-logo {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.35rem;
+            color: #fff;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-logo .logo-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--secondary);
+            box-shadow: 0 0 10px var(--secondary-glow);
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: var(--transition);
+            position: relative;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #fff;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--primary);
+            transition: var(--transition);
+            border-radius: 1px;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-cta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+            z-index: 1001;
+            min-height: 44px;
+            min-width: 44px;
+            align-items: center;
+            justify-content: center;
+        }
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        @media (max-width: 900px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                background: rgba(8, 8, 16, 0.95);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 80px 24px 32px;
+                gap: 20px;
+                transform: translateY(-110%);
+                transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+                border-bottom: 1px solid var(--border);
+                z-index: 999;
+            }
+            .nav-links.open {
+                transform: translateY(0);
+            }
+            .nav-links a {
+                font-size: 1.1rem;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .nav-cta .btn-outline {
+                display: none;
+            }
+            .nav-cta .btn-outline.mobile-visible {
+                display: inline-flex;
+                font-size: 0.8rem;
+                padding: 8px 16px;
+            }
+        }
+        @media (min-width: 901px) {
+            .nav-cta .btn-outline.mobile-visible {
+                display: none;
+            }
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 70px;
+        }
+        .hero-blob {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 70%);
+            top: -150px;
+            right: -200px;
+            animation: blobFloat 18s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes blobFloat {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(-40px, 30px) scale(1.08);
+            }
+            66% {
+                transform: translate(20px, -25px) scale(0.94);
+            }
+        }
+        .hero .container {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0;
+            align-items: center;
+            text-align: center;
+        }
+        .hero-content h1 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            line-height: 1.15;
+            color: #fff;
+            margin-bottom: 20px;
+            letter-spacing: -0.03em;
+        }
+        .hero-content h1 span {
+            color: var(--secondary);
+        }
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .hero-trust {
+            margin-top: 28px;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+        }
+        .hero-trust .trust-dots {
+            display: flex;
+            gap: 3px;
+        }
+        .hero-trust .trust-dots span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--secondary);
+            opacity: 0.6;
+        }
+        .hero-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero-card-stack {
+            position: relative;
+            width: 100%;
+            max-width: 380px;
+            aspect-ratio: 4/3;
+        }
+        .hero-card-stack .stack-card {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: var(--transition);
+        }
+        .hero-card-stack .stack-card:nth-child(1) {
+            top: 0;
+            left: 0;
+            z-index: 3;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+        .hero-card-stack .stack-card:nth-child(2) {
+            top: 16px;
+            left: 20px;
+            z-index: 2;
+            opacity: 0.7;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+        .hero-card-stack .stack-card:nth-child(3) {
+            top: 32px;
+            left: 40px;
+            z-index: 1;
+            opacity: 0.4;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        @media (max-width: 768px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 30px;
+            }
+            .hero-content p {
+                max-width: 100%;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero-trust {
+                justify-content: center;
+            }
+            .hero-card-stack {
+                max-width: 260px;
+                margin: 0 auto;
+            }
+            .hero-blob {
+                width: 350px;
+                height: 350px;
+                top: -80px;
+                right: -100px;
+            }
+        }
+
+        /* ===== SECTION HEADINGS ===== */
+        .section-heading {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+        .section-heading h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            color: #fff;
+            margin-bottom: 10px;
+            letter-spacing: -0.02em;
+        }
+        .section-heading .heading-line {
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+            margin: 0 auto;
+            box-shadow: 0 0 12px var(--primary-glow);
+        }
+        @media (max-width: 768px) {
+            .section-heading {
+                margin-bottom: 28px;
+            }
+        }
+
+        /* ===== SERVICES ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            align-items: stretch;
+        }
+        .services-grid .service-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .services-grid .service-card > div:last-child,
+        .services-grid .service-card > ul:last-child {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        @media (max-width: 768px) {
+            .services-grid {
+                align-items: start;
+            }
+        }
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px 26px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+        }
+        .service-card:hover {
+            border-color: var(--border-glow);
+            box-shadow: 0 8px 32px rgba(99, 102, 241, 0.1);
+            transform: translateY(-3px);
+            background: var(--bg-card-hover);
+        }
+        .service-card .service-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-sm);
+            background: rgba(99, 102, 241, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+        .service-card h3 {
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+        .service-card .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            font-family: var(--font-heading);
+            margin-bottom: 4px;
+        }
+        .service-card .price-sub {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .service-card .tier {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            padding: 6px 0;
+            border-top: 1px solid var(--border);
+            margin-top: 6px;
+        }
+        .service-card .tier strong {
+            color: var(--text);
+        }
+        @media (max-width: 768px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .service-card {
+                padding: 24px 20px;
+            }
+        }
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .services-grid .service-card:nth-child(3) {
+                grid-column: 1 / -1;
+                max-width: 500px;
+                justify-self: center;
+            }
+        }
+
+        /* ===== PROJECTS FAN ===== */
+        .projects-fan {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            height: 420px;
+            perspective: 1000px;
+        }
+        .fan-card {
+            position: absolute;
+            width: 320px;
+            height: 220px;
+            background: #0a0a18;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            user-select: none;
+        }
+        .fan-card:hover {
+            border-color: var(--border-glow);
+            box-shadow: 0 16px 50px rgba(99, 102, 241, 0.2);
+            z-index: 20 !important;
+        }
+        .fan-card .fan-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+        .fan-card h4 {
+            color: #fff;
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+        .fan-card span {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+        }
+        /* PC: fan positions */
+        .fan-card:nth-child(1) { transform: rotate(-10deg) translateX(-90px) translateY(10px); z-index: 1; }
+        .fan-card:nth-child(2) { transform: rotate(-5deg) translateX(-35px) translateY(5px); z-index: 2; }
+        .fan-card:nth-child(3) { transform: rotate(0deg) translateX(0) translateY(0); z-index: 5; border-color: rgba(99,102,241,0.5); box-shadow: 0 12px 44px rgba(99,102,241,0.18); }
+        .fan-card:nth-child(4) { transform: rotate(5deg) translateX(35px) translateY(5px); z-index: 2; }
+        .fan-card:nth-child(5) { transform: rotate(10deg) translateX(90px) translateY(10px); z-index: 1; }
+        .projects-fan:hover .fan-card:nth-child(1) { transform: rotate(-12deg) translateX(-110px) translateY(14px); }
+        .projects-fan:hover .fan-card:nth-child(2) { transform: rotate(-6deg) translateX(-48px) translateY(7px); }
+        .projects-fan:hover .fan-card:nth-child(4) { transform: rotate(6deg) translateX(48px) translateY(7px); }
+        .projects-fan:hover .fan-card:nth-child(5) { transform: rotate(12deg) translateX(110px) translateY(14px); }
+
+        /* Mobile: same fan but scaled down */
+        @media (max-width: 768px) {
+            .projects-fan {
+                height: 280px;
+                perspective: 800px;
+                overflow: hidden;
+                width: 100%;
+                margin-top: -20px;
+            }
+            .fan-card {
+                width: 200px;
+                height: 148px;
+            }
+            .fan-card:nth-child(1) { transform: rotate(-10deg) translateX(-55px) translateY(10px) !important; z-index: 1 !important; }
+            .fan-card:nth-child(2) { transform: rotate(-5deg) translateX(-22px) translateY(5px) !important; z-index: 2 !important; }
+            .fan-card:nth-child(3) { transform: rotate(0deg) translateX(0) translateY(0) !important; z-index: 5 !important; }
+            .fan-card:nth-child(4) { transform: rotate(5deg) translateX(22px) translateY(5px) !important; z-index: 2 !important; }
+            .fan-card:nth-child(5) { transform: rotate(10deg) translateX(55px) translateY(10px) !important; z-index: 1 !important; }
+
+            section, header, footer, .container {
+                overflow-x: hidden;
+            }
+        }
+
+        /* ===== WHY US ===== */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 50px;
+        }
+        .stat-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px 20px;
+            text-align: center;
+            transition: var(--transition);
+        }
+        .stat-box:hover {
+            border-color: var(--border-glow);
+        }
+        .stat-box .stat-num {
+            font-size: 2.8rem;
+            font-weight: 700;
+            font-family: var(--font-heading);
+            color: #fff;
+            letter-spacing: -0.02em;
+        }
+        .stat-box .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+        .features-mini {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            background: var(--bg-card);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .feature-item:hover {
+            border-color: var(--border-glow);
+        }
+        .feature-item .feat-icon {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .feature-item p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .feature-item strong {
+            color: #fff;
+            display: block;
+            margin-bottom: 2px;
+            font-size: 0.95rem;
+        }
+        @media (max-width: 768px) {
+            .why-grid,
+            .features-mini {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+            .stat-box .stat-num {
+                font-size: 2.2rem;
+            }
+        }
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .why-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 14px;
+            }
+            .features-mini {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .features-mini .feature-item:nth-child(3) {
+                grid-column: 1 / -1;
+                max-width: 400px;
+                justify-self: center;
+            }
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials-scroll {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding: 10px 0 20px;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .testimonials-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .testimonial-card {
+            min-width: 300px;
+            max-width: 360px;
+            flex-shrink: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 22px;
+            scroll-snap-align: start;
+            transition: var(--transition);
+        }
+        .testimonial-card:hover {
+            border-color: var(--border-glow);
+        }
+        .testimonial-card .stars {
+            color: #f59e0b;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+        .testimonial-card .quote {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-style: italic;
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+        .testimonial-card .author {
+            font-weight: 600;
+            color: #fff;
+            font-size: 0.9rem;
+        }
+        .testimonial-card .author-role {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+        }
+
+        /* === MOBILE 3D CAROUSEL === */
+        @media (max-width: 768px) {
+            .testimonials-section-wrap {
+                overflow: hidden;
+            }
+            .testimonials-scroll {
+                display: none;
+            }
+            .testimonials-3d {
+                display: block;
+            }
+        }
+        @media (min-width: 769px) {
+            .testimonials-3d {
+                display: none;
+            }
+        }
+        .testimonials-3d {
+            position: relative;
+            width: 100%;
+            height: 260px;
+            perspective: 1000px;
+            display: none;
+        }
+        .t3d-track {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+        }
+        .t3d-card {
+            position: absolute;
+            width: 80%;
+            max-width: 300px;
+            left: 50%;
+            top: 50%;
+            transform-origin: center center;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 22px 20px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        .t3d-card .stars { color: #f59e0b; margin-bottom: 10px; font-size: 0.9rem; }
+        .t3d-card .quote { font-size: 0.85rem; color: var(--text-muted); font-style: italic; margin-bottom: 14px; line-height: 1.5; }
+        .t3d-card .author { font-weight: 600; color: #fff; font-size: 0.88rem; }
+        .t3d-card .author-role { font-size: 0.78rem; color: var(--text-dim); }
+        .t3d-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 14px;
+        }
+        .t3d-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #1e1e35;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .t3d-dot.active {
+            background: var(--primary);
+            box-shadow: 0 0 8px var(--primary-glow);
+        }
+
+        @media (min-width: 769px) {
+            .testimonials-scroll {
+                justify-content: center;
+                flex-wrap: wrap;
+                overflow-x: visible;
+            }
+            .testimonial-card {
+                min-width: auto;
+                max-width: 340px;
+                flex-shrink: 1;
+            }
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        .contact-info h3 {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+        .contact-info .email-link {
+            font-size: 1.05rem;
+            color: var(--secondary);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+        .contact-info .email-link:hover {
+            color: #fff;
+        }
+        .contact-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: #0a0a16;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: #fff;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: var(--transition);
+            outline: none;
+            resize: vertical;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        .form-group textarea {
+            min-height: 100px;
+        }
+        .form-group select option {
+            background: #0e0e1a;
+            color: #fff;
+        }
+        @media (max-width: 768px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .contact-form {
+                padding: 20px 16px;
+            }
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            border-top: 1px solid var(--border);
+            padding: 48px 0 28px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 36px;
+            margin-bottom: 32px;
+        }
+        .footer-col h4 {
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+        .footer-col .footer-logo {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+        .footer-col .tagline {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            margin-bottom: 12px;
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col ul li {
+            margin-bottom: 8px;
+        }
+        .footer-col ul li a {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+        .footer-col ul li a:hover {
+            color: #fff;
+        }
+        .social-icons {
+            display: flex;
+            gap: 14px;
+            font-size: 1.2rem;
+        }
+        .social-icons a {
+            color: var(--text-muted);
+            transition: var(--transition);
+            min-width: 44px;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .social-icons a:hover {
+            color: var(--secondary);
+        }
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 0.8rem;
+            color: var(--text-dim);
+        }
+        .footer-bottom .admin-hidden {
+            font-size: 0.7rem;
+            color: #2a2a3a;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .footer-bottom .admin-hidden:hover {
+            color: #5c5c78;
+        }
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+        }
+
+        /* ===== MODALS ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-card {
+            background: #0e0e1c;
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 32px 28px;
+            width: 100%;
+            max-width: 480px;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
+            transform: scale(0.92);
+            transition: transform 0.3s ease;
+        }
+        .modal-overlay.active .modal-card {
+            transform: scale(1);
+        }
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.3rem;
+            cursor: pointer;
+            min-width: 40px;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+            z-index: 5;
+        }
+        .modal-close:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .modal-card h3 {
+            font-size: 1.4rem;
+            color: #fff;
+            margin-bottom: 18px;
+            letter-spacing: -0.01em;
+        }
+        .modal-card .step-indicator {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .modal-card .step-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #1e1e35;
+            transition: var(--transition);
+        }
+        .modal-card .step-dot.active {
+            background: var(--primary);
+            box-shadow: 0 0 8px var(--primary-glow);
+        }
+        .modal-card .step-dot.done {
+            background: #10b981;
+        }
+
+        /* Calendar */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+        .calendar-grid .day-header {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            padding: 6px;
+            font-weight: 600;
+        }
+        .calendar-grid .day-cell {
+            padding: 10px 4px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            min-height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+        }
+        .calendar-grid .day-cell:hover {
+            background: rgba(99, 102, 241, 0.15);
+        }
+        .calendar-grid .day-cell.today {
+            border: 1.5px solid var(--secondary);
+            font-weight: 600;
+        }
+        .calendar-grid .day-cell.selected {
+            background: var(--primary);
+            color: #fff;
+            font-weight: 600;
+        }
+        .calendar-grid .day-cell.past {
+            color: #2a2a3a;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        .calendar-grid .day-cell.other-month {
+            color: #1a1a2a;
+            cursor: default;
+            pointer-events: none;
+        }
+        .time-slots {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .time-slot {
+            padding: 10px 18px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            background: transparent;
+            color: var(--text);
+            font-family: var(--font-body);
+        }
+        .time-slot:hover {
+            border-color: var(--primary);
+        }
+        .time-slot.selected {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+        .time-slot.disabled {
+            background: #1a1a28;
+            color: #3a3a4a;
+            cursor: not-allowed;
+            pointer-events: none;
+            border-color: #1a1a28;
+        }
+        .step-content {
+            display: none;
+        }
+        .step-content.active {
+            display: block;
+        }
+        .step-nav {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+            justify-content: flex-end;
+        }
+        .success-check {
+            text-align: center;
+            font-size: 3rem;
+            color: #10b981;
+            margin-bottom: 12px;
+        }
+
+        /* ===== ADMIN PANEL ===== */
+        .admin-overlay {
+            position: fixed;
+            inset: 0;
+            background: #06060f;
+            z-index: 3000;
+            display: flex;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .admin-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .admin-sidebar {
+            width: 240px;
+            background: #0a0a18;
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 20px 16px;
+            flex-shrink: 0;
+        }
+        .admin-sidebar .admin-logo {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #fff;
+            margin-bottom: 28px;
+            padding: 0 8px;
+        }
+        .admin-sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1;
+        }
+        .admin-sidebar nav a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+            cursor: pointer;
+            min-height: 44px;
+        }
+        .admin-sidebar nav a:hover {
+            background: rgba(255, 255, 255, 0.03);
+            color: #fff;
+        }
+        .admin-sidebar nav a.active {
+            background: rgba(99, 102, 241, 0.12);
+            color: #fff;
+            font-weight: 500;
+        }
+        .admin-sidebar .logout-btn {
+            margin-top: auto;
+            color: #dc2626 !important;
+        }
+        .admin-main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 28px 24px;
+        }
+        .admin-main .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .admin-main .admin-header h2 {
+            color: #fff;
+            font-size: 1.5rem;
+        }
+        .admin-close {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+            min-width: 44px;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        .admin-close:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+        .admin-stat-card {
+            background: #0e0e1c;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 20px 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: var(--transition);
+        }
+        .admin-stat-card:hover {
+            border-color: var(--border-glow);
+        }
+        .admin-stat-card .stat-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        .admin-stat-card .stat-val {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+            font-family: var(--font-heading);
+        }
+        .admin-stat-card .stat-lbl {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        .admin-table-wrap {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+        }
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+            font-size: 0.9rem;
+        }
+        .admin-table th,
+        .admin-table td {
+            padding: 12px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        .admin-table th {
+            color: var(--text-dim);
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            background: #0a0a16;
+        }
+        .admin-table td {
+            color: var(--text);
+        }
+        .admin-table tr:hover td {
+            background: rgba(255, 255, 255, 0.015);
+        }
+        .admin-table select {
+            background: #0a0a16;
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            font-family: var(--font-body);
+        }
+        .admin-table .btn-icon {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 6px 8px;
+            border-radius: 6px;
+            transition: var(--transition);
+            min-width: 36px;
+            min-height: 36px;
+        }
+        .admin-table .btn-icon:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .admin-table .btn-icon.delete:hover {
+            color: #dc2626;
+            background: rgba(220, 38, 38, 0.1);
+        }
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-dim);
+            font-size: 0.95rem;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 500;
+        }
+        .badge-new {
+            background: rgba(99, 102, 241, 0.15);
+            color: #a5b4fc;
+        }
+        .badge-contacted {
+            background: rgba(34, 211, 238, 0.12);
+            color: #67e8f9;
+        }
+        .badge-closed {
+            background: rgba(16, 185, 129, 0.12);
+            color: #6ee7b7;
+        }
+        .admin-page {
+            display: none;
+        }
+        .admin-page.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .admin-overlay {
+                flex-direction: column;
+            }
+            .admin-sidebar {
+                width: 100%;
+                flex-direction: row;
+                padding: 8px 10px;
+                border-right: none;
+                border-top: 1px solid var(--border);
+                order: 2;
+                overflow-x: auto;
+                flex-shrink: 0;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                z-index: 10;
+                background: #0a0a18;
+                gap: 0;
+            }
+            .admin-sidebar .admin-logo {
+                display: none;
+            }
+            .admin-sidebar nav {
+                flex-direction: row;
+                gap: 2px;
+                flex: 1;
+                justify-content: space-around;
+            }
+            .admin-sidebar nav a {
+                flex-direction: column;
+                gap: 2px;
+                font-size: 0.7rem;
+                padding: 8px 6px;
+                min-height: auto;
+                text-align: center;
+                border-radius: 6px;
+            }
+            .admin-sidebar nav a i {
+                font-size: 1rem;
+            }
+            .admin-sidebar .logout-btn {
+                margin-top: 0;
+            }
+            .admin-main {
+                padding: 20px 12px 100px;
+            }
+            .admin-stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .admin-stat-card .stat-val {
+                font-size: 1.3rem;
+            }
+            .admin-close {
+                top: 8px;
+                right: 8px;
+            }
+        }
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .admin-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Shake animation */
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-8px);
+            }
+            40% {
+                transform: translateX(8px);
+            }
+            60% {
+                transform: translateX(-6px);
+            }
+            80% {
+                transform: translateX(6px);
+            }
+        }
+        .shake {
+            animation: shake 0.5s ease;
+        }
+
+        /* Fade in on scroll */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <header class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="nav-logo">Social Intel <span class="logo-dot"></span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-cta">
+                <button class="btn btn-outline mobile-visible" onclick="openBookingModal()">Book a Call</button>
+                <button class="btn btn-outline" onclick="openBookingModal()">Book a Call</button>
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+        <div class="hero-blob"></div>
+        <div class="container">
+            <div class="hero-content fade-in-section">
+                <h1>We Build Digital Experiences <span>That Convert</span></h1>
+                <p>High-performance websites, Shopify stores, and social media strategies engineered to drive real results for your business.</p>
+                <div class="hero-buttons">
+                    <a href="#services" class="btn btn-primary">View Services</a>
+                    <button class="btn btn-outline" onclick="openBookingModal()">Book a Free Call</button>
+                </div>
+                <div class="hero-trust">
+                    <span>Trusted by 50+ clients across Pakistan</span>
+                    <span class="trust-dots"><span></span><span></span><span></span></span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section class="section-padding" id="services">
+        <div class="container">
+            <div class="section-heading fade-in-section">
+                <h2>What We Offer</h2>
+                <div class="heading-line"></div>
+            </div>
+            <div class="services-grid fade-in-section">
+                <!-- Web Development -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-code"></i></div>
+                    <h3>Web Development</h3>
+                    <div style="margin-top:12px;">
+                        <div style="background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);border-radius:10px;padding:12px 14px;margin-bottom:10px;">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                                <span style="font-size:0.9rem;font-weight:600;color:#fff;">Website Only</span>
+                                <strong style="color:#22d3ee;font-size:1.1rem;">PKR 30,000<span style="font-weight:400;font-size:0.75rem;color:var(--text-muted);"> one-time</span></strong>
+                            </div>
+                            <ul style="padding-left:0;list-style:none;display:flex;flex-direction:column;gap:5px;">
+                                <li style="font-size:0.78rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:6px;"><span style="color:#22d3ee;">✔</span> Custom responsive design (mobile + desktop)</li>
+                                <li style="font-size:0.78rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:6px;"><span style="color:#22d3ee;">✔</span> Up to 5 pages (Home, About, Services, Portfolio, Contact)</li>
+                                <li style="font-size:0.78rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:6px;"><span style="color:#22d3ee;">✔</span> Contact form + WhatsApp integration</li>
+                                <li style="font-size:0.78rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:6px;"><span style="color:#22d3ee;">✔</span> Fast loading speed optimized</li>
+                                <li style="font-size:0.78rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:6px;"><span style="color:#22d3ee;">✔</span> 1 month free support after delivery</li>
+                            </ul>
+                        </div>
+                        <div style="background:rgba(34,211,238,0.06);border:1px solid rgba(34,211,238,0.25);border-radius:10px;padding:12px 14px;">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                                <span style="font-size:0.9rem;font-weight:600;color:#fff;">Website + SEO</span>
+                                <strong style="color:#22d3ee;font-size:1.1rem;">PKR 50,000<span style="font-weight:400;font-size:0.75rem;color:var(--text-muted);"> one-time</span></strong>
+                            </div>
+                            <ul style="padding-left:0;list-style:none;display:flex;flex-direction:column;gap:5px;">
+                                <li style="font-size:0.78rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:6px;"><span style="color:#22d3ee;">✔</span> Everything in Website Only</li>
+                                <li style="font-size:0.78rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:6px;"><span style="color:#22d3ee;">✔</span> Full SEO audit &amp; keyword research</li>
+                                <li style="font-size:0.78rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:6px;"><span style="color:#22d3ee;">✔</span> On-page optimization (titles, meta, headings)</li>
+                                <li style="font-size:0.78rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:6px;"><span style="color:#22d3ee;">✔</span> Google Search Console &amp; Analytics setup</li>
+                                <li style="font-size:0.78rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:6px;"><span style="color:#22d3ee;">✔</span> Backlink building + monthly report</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- Shopify Development -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-store"></i></div>
+                    <h3>Shopify Development</h3>
+                    <div class="price">PKR 25,000</div>
+                    <div class="price-sub">One-time · Complete Setup</div>
+                    <ul style="margin-top:12px;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:7px;">
+                        <li style="font-size:0.82rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:7px;"><span style="color:#22d3ee;margin-top:2px;">✔</span> Professional Shopify store from scratch</li>
+                        <li style="font-size:0.82rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:7px;"><span style="color:#22d3ee;margin-top:2px;">✔</span> Custom theme design matching your brand</li>
+                        <li style="font-size:0.82rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:7px;"><span style="color:#22d3ee;margin-top:2px;">✔</span> Product listings setup (up to 20 products)</li>
+                        <li style="font-size:0.82rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:7px;"><span style="color:#22d3ee;margin-top:2px;">✔</span> Payment gateway integration (JazzCash / EasyPaisa / Card)</li>
+                        <li style="font-size:0.82rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:7px;"><span style="color:#22d3ee;margin-top:2px;">✔</span> Mobile-friendly &amp; fast loading store</li>
+                        <li style="font-size:0.82rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:7px;"><span style="color:#22d3ee;margin-top:2px;">✔</span> WhatsApp &amp; social media links integration</li>
+                        <li style="font-size:0.82rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:7px;"><span style="color:#22d3ee;margin-top:2px;">✔</span> Basic SEO for product pages</li>
+                        <li style="font-size:0.82rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:7px;"><span style="color:#22d3ee;margin-top:2px;">✔</span> 1 month free support after delivery</li>
+                    </ul>
+                </div>
+                <!-- Social Media Marketing -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3>Social Media Marketing</h3>
+                    <div style="margin-top:12px;">
+                        <div style="background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);border-radius:10px;padding:12px 14px;margin-bottom:10px;">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                                <span style="font-size:0.9rem;font-weight:600;color:#fff;">Basic</span>
+                                <strong style="color:#22d3ee;font-size:1.1rem;">PKR 20,000<span style="font-weight:400;font-size:0.75rem;color:var(--text-muted);">/mo</span></strong>
+                            </div>
+                            <ul style="padding-left:0;list-style:none;display:flex;flex-direction:column;gap:5px;">
+                                <li style="font-size:0.78rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:6px;"><span style="color:#22d3ee;">✔</span> 2 platforms (Facebook + Instagram)</li>
+                                <li style="font-size:0.78rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:6px;"><span style="color:#22d3ee;">✔</span> 12 posts per month</li>
+                                <li style="font-size:0.78rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:6px;"><span style="color:#22d3ee;">✔</span> Basic graphic design</li>
+                                <li style="font-size:0.78rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:6px;"><span style="color:#22d3ee;">✔</span> Monthly analytics report</li>
+                            </ul>
+                        </div>
+                        <div style="background:rgba(34,211,238,0.06);border:1px solid rgba(34,211,238,0.25);border-radius:10px;padding:12px 14px;">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                                <span style="font-size:0.9rem;font-weight:600;color:#fff;">Premium</span>
+                                <strong style="color:#22d3ee;font-size:1.1rem;">PKR 40,000<span style="font-weight:400;font-size:0.75rem;color:var(--text-muted);">/mo</span></strong>
+                            </div>
+                            <ul style="padding-left:0;list-style:none;display:flex;flex-direction:column;gap:5px;">
+                                <li style="font-size:0.78rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:6px;"><span style="color:#22d3ee;">✔</span> 3 platforms (FB + IG + TikTok/LinkedIn)</li>
+                                <li style="font-size:0.78rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:6px;"><span style="color:#22d3ee;">✔</span> 25 posts + Reels/Stories per month</li>
+                                <li style="font-size:0.78rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:6px;"><span style="color:#22d3ee;">✔</span> Premium graphic design</li>
+                                <li style="font-size:0.78rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:6px;"><span style="color:#22d3ee;">✔</span> Paid ads management (Meta Ads)</li>
+                                <li style="font-size:0.78rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:6px;"><span style="color:#22d3ee;">✔</span> Weekly performance report</li>
+                                <li style="font-size:0.78rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:6px;"><span style="color:#22d3ee;">✔</span> Dedicated account manager</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section class="section-padding" id="projects" style="background:#0a0a14;overflow:hidden;">
+        <div class="container">
+            <div class="section-heading fade-in-section">
+                <h2>Our Work</h2>
+                <div class="heading-line"></div>
+            </div>
+            <div class="projects-fan fade-in-section" id="projectsFan">
+                <div class="fan-card" onclick="openProjectModal(1)">
+                    <div class="fan-icon"><i class="fa-solid fa-globe"></i></div>
+                    <h4>E-Commerce Platform</h4>
+                    <span>Full-stack web app</span>
+                </div>
+                <div class="fan-card" onclick="openProjectModal(2)">
+                    <div class="fan-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+                    <h4>Luxury Shopify Store</h4>
+                    <span>Premium brand launch</span>
+                </div>
+                <div class="fan-card" onclick="openProjectModal(3)">
+                    <div class="fan-icon"><i class="fa-solid fa-rocket"></i></div>
+                    <h4>SaaS Landing Page</h4>
+                    <span>Conversion optimized</span>
+                </div>
+                <div class="fan-card" onclick="openProjectModal(4)">
+                    <div class="fan-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                    <h4>Mobile-First Portal</h4>
+                    <span>Responsive web app</span>
+                </div>
+                <div class="fan-card" onclick="openProjectModal(5)">
+                    <div class="fan-icon"><i class="fa-solid fa-palette"></i></div>
+                    <h4>Brand Identity Site</h4>
+                    <span>Design + development</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== WHY US ===== -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-heading fade-in-section">
+                <h2>Why Choose Us</h2>
+                <div class="heading-line"></div>
+            </div>
+            <div class="why-grid fade-in-section">
+                <div class="stat-box">
+                    <div class="stat-num">85+</div>
+                    <div class="stat-label">Projects Done</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num">50+</div>
+                    <div class="stat-label">Happy Clients</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num">4+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+
+            </div>
+            <div class="features-mini fade-in-section">
+                <div class="feature-item">
+                    <span class="feat-icon"><i class="fa-solid fa-bolt"></i></span>
+                    <p><strong>Fast Turnaround</strong>Projects delivered on time, every time.</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feat-icon"><i class="fa-solid fa-shield-halved"></i></span>
+                    <p><strong>Reliable Support</strong>Ongoing maintenance and updates included.</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feat-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                    <p><strong>Custom Strategy</strong>Tailored solutions — no cookie-cutter work.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="section-padding" style="background:#0a0a14;">
+        <div class="container">
+            <div class="section-heading fade-in-section">
+                <h2>Client Reviews</h2>
+                <div class="heading-line"></div>
+            </div>
+            <div class="testimonials-scroll fade-in-section">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"Social Intel transformed our online presence. Our sales doubled within two months of launching the new website."</p>
+                    <div class="author">Ahmed Khan</div>
+                    <div class="author-role">CEO, TechNova Pakistan</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"The Shopify store they built for us is stunning. Clean, fast, and exactly what we envisioned. Highly recommended."</p>
+                    <div class="author">Fatima Rizvi</div>
+                    <div class="author-role">Founder, Artisan Collective</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"Professional, responsive, and incredibly skilled. Our social media engagement grew 3x under their management."</p>
+                    <div class="author">Usman Dar</div>
+                    <div class="author-role">Marketing Director, GreenLeaf</div>
+                </div>
+            </div>
+            <!-- MOBILE 3D CAROUSEL -->
+            <div class="testimonials-3d fade-in-section" id="t3dCarousel">
+                <div class="t3d-track" id="t3dTrack">
+                    <div class="t3d-card" data-idx="0">
+                        <div class="stars">★★★★★</div>
+                        <p class="quote">"Social Intel transformed our online presence. Our sales doubled within two months of launching the new website."</p>
+                        <div class="author">Ahmed Khan</div>
+                        <div class="author-role">CEO, TechNova Pakistan</div>
+                    </div>
+                    <div class="t3d-card" data-idx="1">
+                        <div class="stars">★★★★★</div>
+                        <p class="quote">"The Shopify store they built for us is stunning. Clean, fast, and exactly what we envisioned. Highly recommended."</p>
+                        <div class="author">Fatima Rizvi</div>
+                        <div class="author-role">Founder, Artisan Collective</div>
+                    </div>
+                    <div class="t3d-card" data-idx="2">
+                        <div class="stars">★★★★★</div>
+                        <p class="quote">"Professional, responsive, and incredibly skilled. Our social media engagement grew 3x under their management."</p>
+                        <div class="author">Usman Dar</div>
+                        <div class="author-role">Marketing Director, GreenLeaf</div>
+                    </div>
+                </div>
+            </div>
+            <div class="t3d-dots" id="t3dDots" style="display:none;">
+                <div class="t3d-dot active" onclick="t3dGo(0)"></div>
+                <div class="t3d-dot" onclick="t3dGo(1)"></div>
+                <div class="t3d-dot" onclick="t3dGo(2)"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="section-padding" id="contact">
+        <div class="container">
+            <div class="section-heading fade-in-section">
+                <h2>Get In Touch</h2>
+                <div class="heading-line"></div>
+            </div>
+            <div class="contact-wrapper fade-in-section">
+                <div class="contact-info">
+                    <h3>Let's talk about your project</h3>
+                    <p style="color:var(--text-muted);margin-bottom:16px;">Fill out the form and we'll get back to you within 24 hours — or email us directly.</p>
+                    <a href="mailto:sufyansmmagecy@gmail.com" class="email-link">
+                        <i class="fa-solid fa-envelope"></i> sufyansmmagecy@gmail.com
+                    </a>
+                </div>
+                <form class="contact-form" id="contactForm" onsubmit="handleContactSubmit(event)">
+                    <div class="form-group">
+                        <label for="cfName">Name</label>
+                        <input type="text" id="cfName" required placeholder="Your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="cfEmail">Email</label>
+                        <input type="email" id="cfEmail" required placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="cfPhone">Phone</label>
+                        <input type="tel" id="cfPhone" required placeholder="+92 300 1234567">
+                    </div>
+                    <div class="form-group">
+                        <label for="cfService">Service Interested</label>
+                        <select id="cfService" required>
+                            <option value="">Select a service</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Shopify Store">Shopify Store</option>
+                            <option value="Social Media Marketing - Basic">Social Media Marketing — Basic</option>
+                            <option value="Social Media Marketing - Premium">Social Media Marketing — Premium</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cfMessage">Message</label>
+                        <textarea id="cfMessage" rows="3" placeholder="Tell us about your project..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+                    <p id="contactSuccess" style="color:#10b981;text-align:center;margin-top:10px;display:none;font-size:0.9rem;">✓ Message sent successfully! We'll be in touch.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">Social Intel</div>
+                    <p class="tagline">Digital experiences that convert. Built for businesses ready to grow.</p>
+
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">Web Development</a></li>
+                        <li><a href="#services">Shopify Store</a></li>
+                        <li><a href="#services">Social Media Marketing</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Social Intel. All rights reserved.</span>
+                <span class="admin-hidden" id="adminHiddenLink" title="Admin" style="display:none;"></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== BOOK A CALL MODAL ===== -->
+    <div class="modal-overlay" id="bookingModalOverlay">
+        <div class="modal-card" id="bookingModalCard">
+            <button class="modal-close" onclick="closeBookingModal()">&times;</button>
+            <h3>Book a Free Call</h3>
+            <div class="step-indicator" id="stepIndicator">
+                <span class="step-dot active" data-step="1"></span>
+                <span class="step-dot" data-step="2"></span>
+                <span class="step-dot" data-step="3"></span>
+            </div>
+            <!-- Step 1: Date -->
+            <div class="step-content active" id="step1">
+                <p style="color:var(--text-muted);margin-bottom:12px;font-size:0.9rem;">Select a date for your call:</p>
+                <div id="calendarContainer"></div>
+                <div class="step-nav">
+                    <button class="btn btn-primary btn-sm" id="step1Next" disabled onclick="goToStep(2)">Next: Select Time <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+            <!-- Step 2: Time -->
+            <div class="step-content" id="step2">
+                <p style="color:var(--text-muted);margin-bottom:12px;font-size:0.9rem;">Select a time slot for <strong id="selectedDateLabel"></strong>:</p>
+                <div class="time-slots" id="timeSlotsContainer"></div>
+                <div class="step-nav">
+                    <button class="btn btn-ghost btn-sm" onclick="goToStep(1)"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                    <button class="btn btn-primary btn-sm" id="step2Next" disabled onclick="goToStep(3)">Next: Your Info <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+            <!-- Step 3: Info -->
+            <div class="step-content" id="step3">
+                <p style="color:var(--text-muted);margin-bottom:12px;font-size:0.9rem;">Almost done — enter your details:</p>
+                <div class="form-group">
+                    <label for="bkName">Name</label>
+                    <input type="text" id="bkName" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="bkEmail">Email</label>
+                    <input type="email" id="bkEmail" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="bkPhone">Phone Number</label>
+                    <input type="tel" id="bkPhone" placeholder="+92 300 1234567" required>
+                </div>
+                <div class="step-nav">
+                    <button class="btn btn-ghost btn-sm" onclick="goToStep(2)"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                    <button class="btn btn-primary btn-sm" id="submitBooking" onclick="submitBooking()">Confirm Booking</button>
+                </div>
+            </div>
+            <!-- Success -->
+            <div class="step-content" id="stepSuccess" style="text-align:center;">
+                <div class="success-check"><i class="fa-solid fa-circle-check"></i></div>
+                <h3 style="color:#fff;">Call Booked!</h3>
+                <p style="color:var(--text-muted);">We'll reach out to you at the scheduled time. Check your email for confirmation.</p>
+                <button class="btn btn-primary btn-sm" style="margin-top:14px;" onclick="closeBookingModal()">Got it</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== PROJECT MODAL ===== -->
+    <div class="modal-overlay" id="projectModalOverlay">
+        <div class="modal-card" style="max-width:560px;">
+            <button class="modal-close" onclick="closeProjectModal()">&times;</button>
+            <div style="background:#12122a;border-radius:var(--radius-sm);height:200px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;border:1px solid var(--border);">
+                <i class="fa-solid fa-image" style="font-size:3rem;color:#2a2a45;"></i>
+            </div>
+            <h3 id="projectModalTitle" style="color:#fff;">Project Title</h3>
+            <p id="projectModalDesc" style="color:var(--text-muted);margin-bottom:16px;">Project description goes here.</p>
+            <a href="#" class="btn btn-outline btn-sm" target="_blank" rel="noopener">Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+    </div>
+
+    <!-- ===== ADMIN PASSWORD MODAL ===== -->
+    <div class="modal-overlay" id="adminPasswordOverlay">
+        <div class="modal-card" id="adminPasswordCard" style="max-width:400px;text-align:center;">
+            <button class="modal-close" onclick="closeAdminPasswordModal()">&times;</button>
+            <div style="font-size:2.5rem;color:var(--primary);margin-bottom:10px;"><i class="fa-solid fa-lock"></i></div>
+            <h3>Admin Access</h3>
+            <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:16px;">Enter your password to continue.</p>
+            <div class="form-group">
+                <input type="password" id="adminPasswordInput" placeholder="Password" style="text-align:center;">
+            </div>
+            <p id="adminPasswordError" style="color:#dc2626;font-size:0.85rem;margin-bottom:8px;display:none;"></p>
+            <p id="adminLockoutMsg" style="color:#f59e0b;font-size:0.85rem;margin-bottom:8px;display:none;"></p>
+            <button class="btn btn-primary" id="adminLoginBtn" onclick="attemptAdminLogin()" style="width:100%;">Login</button>
+        </div>
+    </div>
+
+    <!-- ===== ADMIN PANEL OVERLAY ===== -->
+    <div class="admin-overlay" id="adminPanelOverlay">
+        <button class="admin-close" onclick="closeAdminPanel()">&times;</button>
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="admin-logo">Social Intel Admin</div>
+            <nav>
+                <a class="active" data-page="dashboard" onclick="switchAdminPage('dashboard')"><i class="fa-solid fa-grid-2"></i> Dashboard</a>
+                <a data-page="leads" onclick="switchAdminPage('leads')"><i class="fa-solid fa-users"></i> Leads</a>
+                <a data-page="icps" onclick="switchAdminPage('icps')"><i class="fa-solid fa-bullseye"></i> ICPs</a>
+                <a data-page="bookings" onclick="switchAdminPage('bookings')"><i class="fa-solid fa-calendar-check"></i> Booked Calls</a>
+                <a data-page="settings" onclick="switchAdminPage('settings')"><i class="fa-solid fa-gear"></i> Settings</a>
+                <a class="logout-btn" onclick="closeAdminPanel()"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+            </nav>
+        </aside>
+        <main class="admin-main" id="adminMainContent">
+            <!-- Dashboard -->
+            <div class="admin-page active" id="adminPageDashboard">
+                <div class="admin-header"><h2>Dashboard</h2></div>
+                <div class="admin-stats" id="dashboardStats"></div>
+                <h4 style="color:#fff;margin-bottom:12px;">Recent Leads</h4>
+                <div class="admin-table-wrap" id="dashboardRecentLeads"></div>
+                <button class="btn btn-ghost btn-sm" style="margin-top:10px;" onclick="switchAdminPage('leads')">View All Leads <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+            <!-- Leads -->
+            <div class="admin-page" id="adminPageLeads">
+                <div class="admin-header"><h2>All Leads <span class="badge badge-new" id="leadsCountBadge">0</span></h2></div>
+                <div class="admin-table-wrap" id="leadsTableContainer"></div>
+            </div>
+            <!-- ICPs -->
+            <div class="admin-page" id="adminPageIcps">
+                <div class="admin-header">
+                    <h2>ICPs</h2>
+                    <button class="btn btn-green btn-sm" onclick="openIcpModal(null)"><i class="fa-solid fa-plus"></i> Add ICP</button>
+                </div>
+                <div class="admin-table-wrap" id="icpsTableContainer"></div>
+            </div>
+            <!-- Booked Calls -->
+            <div class="admin-page" id="adminPageBookings">
+                <div class="admin-header"><h2>Booked Calls <span class="badge badge-new" id="bookingsCountBadge">0</span></h2></div>
+                <div class="admin-table-wrap" id="bookingsTableContainer"></div>
+            </div>
+            <!-- Settings -->
+            <div class="admin-page" id="adminPageSettings">
+                <div class="admin-header"><h2>Settings</h2></div>
+                <div style="max-width:440px;">
+                    <h4 style="color:#fff;margin-bottom:14px;">Change Password</h4>
+                    <div class="form-group">
+                        <label for="setCurrentPw">Current Password</label>
+                        <input type="password" id="setCurrentPw" placeholder="Current password">
+                    </div>
+                    <div class="form-group">
+                        <label for="setNewPw">New Password</label>
+                        <input type="password" id="setNewPw" placeholder="New password">
+                    </div>
+                    <div class="form-group">
+                        <label for="setConfirmPw">Confirm New Password</label>
+                        <input type="password" id="setConfirmPw" placeholder="Confirm new password">
+                    </div>
+                    <button class="btn btn-primary" onclick="updateAdminPassword()">Update Password</button>
+                    <p id="settingsMsg" style="margin-top:10px;font-size:0.9rem;"></p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ===== ICP MODAL (inside admin) ===== -->
+    <div class="modal-overlay" id="icpModalOverlay">
+        <div class="modal-card" style="max-width:420px;">
+            <button class="modal-close" onclick="closeIcpModal()">&times;</button>
+            <h3 id="icpModalTitle">Add ICP</h3>
+            <input type="hidden" id="icpEditId">
+            <div class="form-group"><label for="icpName">Name</label><input type="text" id="icpName" placeholder="Client name"></div>
+            <div class="form-group"><label for="icpBusiness">Business Type</label><input type="text" id="icpBusiness" placeholder="e.g. E-commerce"></div>
+            <div class="form-group"><label for="icpBudget">Budget</label><input type="text" id="icpBudget" placeholder="e.g. PKR 50,000"></div>
+            <div class="form-group"><label for="icpStatus">Status</label><select id="icpStatus"><option value="New">New</option><option value="Active">Active</option><option value="Contacted">Contacted</option></select></div>
+            <button class="btn btn-primary" onclick="saveIcp()" style="width:100%;">Save</button>
+            <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:6px;" onclick="closeIcpModal()">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        // ============ DATA HELPERS ============
+        function getLeads() { return JSON.parse(localStorage.getItem('socialintel_leads') || '[]'); }
+
+        function saveLeads(leads) { localStorage.setItem('socialintel_leads', JSON.stringify(leads)); }
+
+        function getIcps() { return JSON.parse(localStorage.getItem('socialintel_icps') || '[]'); }
+
+        function saveIcps(icps) { localStorage.setItem('socialintel_icps', JSON.stringify(icps)); }
+
+        function getBookings() { return JSON.parse(localStorage.getItem('socialintel_bookings') || '[]'); }
+
+        function saveBookings(bookings) { localStorage.setItem('socialintel_bookings', JSON.stringify(bookings)); }
+
+        function getAdminPassword() { return localStorage.getItem('socialintel_password') || 'admin2024'; }
+
+        function saveAdminPassword(pw) { localStorage.setItem('socialintel_password', pw); }
+
+        function generateId() { return 'id_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6); }
+
+        // ============ NAVBAR ============
+        const navbar = document.getElementById('navbar');
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 30) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('open');
+                document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        // ============ FADE IN ON SCROLL ============
+        const fadeEls = document.querySelectorAll('.fade-in-section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        fadeEls.forEach(el => observer.observe(el));
+
+        // ============ BOOKING MODAL ============
+        let bookingStep = 1;
+        let selectedDate = null;
+        let selectedTime = null;
+
+        function openBookingModal() {
+            bookingStep = 1;
+            selectedDate = null;
+            selectedTime = null;
+            document.getElementById('bookingModalOverlay').classList.add('active');
+            renderCalendar();
+            updateStepDisplay();
+            document.getElementById('bkName').value = '';
+            document.getElementById('bkEmail').value = '';
+            document.getElementById('stepSuccess').classList.remove('active');
+        }
+
+        function closeBookingModal() {
+            document.getElementById('bookingModalOverlay').classList.remove('active');
+        }
+
+        function updateStepDisplay() {
+            document.querySelectorAll('#stepIndicator .step-dot').forEach((dot, i) => {
+                dot.classList.remove('active', 'done');
+                if (i + 1 < bookingStep) dot.classList.add('done');
+                if (i + 1 === bookingStep) dot.classList.add('active');
+            });
+            document.querySelectorAll('.step-content').forEach(s => s.classList.remove('active'));
+            const stepEl = document.getElementById('step' + (bookingStep <= 3 ? bookingStep : 'Success'));
+            if (stepEl) stepEl.classList.add('active');
+        }
+
+        function goToStep(step) {
+            if (step === 2 && !selectedDate) return;
+            if (step === 3 && !selectedTime) return;
+            bookingStep = step;
+            if (step === 2) {
+                document.getElementById('selectedDateLabel').textContent = formatDate(selectedDate);
+                renderTimeSlots();
+            }
+            updateStepDisplay();
+        }
+
+        function formatDate(dateStr) {
+            const d = new Date(dateStr + 'T00:00:00');
+            return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        function renderCalendar() {
+            const container = document.getElementById('calendarContainer');
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth();
+            const today = now.getDate();
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const dayHeaders = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            let html = '<div class="calendar-grid">';
+            dayHeaders.forEach(d => html += `<div class="day-header">${d}</div>`);
+            for (let i = 0; i < firstDay; i++) {
+                html += '<div class="day-cell other-month"></div>';
+            }
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+                let cls = 'day-cell';
+                if (day === today) cls += ' today';
+                if (selectedDate === dateStr) cls += ' selected';
+                const isPast = new Date(dateStr + 'T00:00:00') < new Date(new Date().toDateString());
+                if (isPast && day < today) cls += ' past';
+                html +=
+                    `<div class="${cls}" data-date="${dateStr}" onclick="${isPast && day < today ? '' : `selectDate('${dateStr}', this)`}">${day}</div>`;
+            }
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function selectDate(dateStr, el) {
+            if (new Date(dateStr + 'T00:00:00') < new Date(new Date().toDateString())) return;
+            selectedDate = dateStr;
+            selectedTime = null;
+            document.querySelectorAll('#calendarContainer .day-cell').forEach(c => c.classList.remove('selected'));
+            if (el) el.classList.add('selected');
+            document.getElementById('step1Next').disabled = false;
+        }
+
+        function renderTimeSlots() {
+            const container = document.getElementById('timeSlotsContainer');
+            const slots = ['10AM', '12PM', '2PM', '4PM', '6PM'];
+            const bookings = getBookings();
+            let html = '';
+            slots.forEach(slot => {
+                const isBooked = bookings.some(b => b.date === selectedDate && b.time === slot);
+                let cls = 'time-slot';
+                if (selectedTime === slot) cls += ' selected';
+                if (isBooked) cls += ' disabled';
+                html +=
+                    `<button class="${cls}" onclick="${isBooked ? '' : `selectTime('${slot}', this)`}" ${isBooked ? 'disabled' : ''}>${slot}${isBooked ? ' (Booked)' : ''}</button>`;
+            });
+            container.innerHTML = html;
+            document.getElementById('step2Next').disabled = !selectedTime;
+        }
+
+        function selectTime(slot, el) {
+            selectedTime = slot;
+            document.querySelectorAll('#timeSlotsContainer .time-slot').forEach(b => b.classList.remove(
+            'selected'));
+            if (el) el.classList.add('selected');
+            document.getElementById('step2Next').disabled = false;
+        }
+
+        function submitBooking() {
+            const name = document.getElementById('bkName').value.trim();
+            const email = document.getElementById('bkEmail').value.trim();
+            const phone = document.getElementById('bkPhone').value.trim();
+            if (!name || !email || !phone) {
+                alert('Please fill in your name, email, and phone number.');
+                return;
+            }
+            if (!selectedDate || !selectedTime) {
+                alert('Please select a date and time.');
+                return;
+            }
+            const bookings = getBookings();
+            const conflict = bookings.some(b => b.date === selectedDate && b.time === selectedTime);
+            if (conflict) {
+                alert('This slot has just been booked. Please choose another.');
+                renderTimeSlots();
+                return;
+            }
+            bookings.push({
+                id: generateId(),
+                name,
+                email,
+                phone,
+                date: selectedDate,
+                time: selectedTime,
+                status: 'Pending'
+            });
+            saveBookings(bookings);
+            bookingStep = 4;
+            updateStepDisplay();
+            document.getElementById('step1').classList.remove('active');
+            document.getElementById('step2').classList.remove('active');
+            document.getElementById('step3').classList.remove('active');
+            document.getElementById('stepSuccess').classList.add('active');
+            refreshAdminData();
+        }
+
+        document.getElementById('bookingModalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) closeBookingModal();
+        });
+
+        // ============ PROJECT FAN — bring card to front on click ============
+        (function() {
+            const fanPositions = [
+                { rotate: -10, tx: -90, ty: 10, z: 1 },
+                { rotate: -5,  tx: -35, ty: 5,  z: 2 },
+                { rotate: 0,   tx: 0,   ty: 0,  z: 5 },
+                { rotate: 5,   tx: 35,  ty: 5,  z: 2 },
+                { rotate: 10,  tx: 90,  ty: 10, z: 1 },
+            ];
+            const mobilePosX = [-68, -26, 0, 26, 68];
+
+            function isMobile() { return window.innerWidth <= 768; }
+
+            function applyFan(cards, frontIdx) {
+                const mobile = isMobile();
+                // Reorder: put frontIdx in center (index 2)
+                const order = [0,1,2,3,4];
+                // rotate positions so frontIdx maps to center
+                const shift = frontIdx - 2;
+                cards.forEach((card, i) => {
+                    const pos = (i - shift + 5) % 5;
+                    const p = fanPositions[pos];
+                    const tx = mobile ? mobilePosX[pos] : p.tx;
+                    const ty = mobile ? Math.abs(pos - 2) * 3 : p.ty;
+                    card.style.transform = `rotate(${p.rotate}deg) translateX(${tx}px) translateY(${ty}px)`;
+                    card.style.zIndex = p.z;
+                    card.style.borderColor = pos === 2 ? 'rgba(99,102,241,0.5)' : '';
+                    card.style.boxShadow = pos === 2 ? '0 12px 44px rgba(99,102,241,0.18)' : '';
+                    card.style.transition = 'all 0.45s cubic-bezier(0.4,0,0.2,1)';
+                });
+            }
+
+            let activeFront = 2; // default center card (index 2 = project 3)
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const cards = Array.from(document.querySelectorAll('#projectsFan .fan-card'));
+                if (!cards.length) return;
+
+                cards.forEach((card, i) => {
+                    card.addEventListener('click', function(e) {
+                        if (activeFront === i) return; // already front — let openProjectModal run
+                        e.stopPropagation();
+                        activeFront = i;
+                        applyFan(cards, i);
+                    });
+                });
+            });
+
+            window._getFanFrontIdx = () => activeFront;
+        })();
+
+        // ============ PROJECT MODAL ============
+        const projectData = {
+            1: { title: 'E-Commerce Platform', desc: 'A full-stack e-commerce solution with custom CMS, payment integration, and responsive design — built for a leading retail brand in Lahore.', demo: '#' },
+            2: { title: 'Luxury Shopify Store', desc: 'Premium Shopify storefront for a high-end fashion label. Custom theme, seamless checkout, and brand-focused UX.', demo: '#' },
+            3: { title: 'SaaS Landing Page', desc: 'Conversion-optimized landing page for a B2B SaaS startup. Clean design, fast load times, and clear CTAs.', demo: '#' },
+            4: { title: 'Mobile-First Portal', desc: 'Responsive web portal serving 10k+ users monthly. Mobile-first design with offline support.', demo: '#' },
+            5: { title: 'Brand Identity Site', desc: 'Complete brand website with custom illustrations, animations, and a bold digital presence.', demo: '#' }
+        };
+
+        function openProjectModal(id) {
+            const cards = Array.from(document.querySelectorAll('#projectsFan .fan-card'));
+            const clickedIdx = id - 1;
+            // If not already front, bring to front first then open modal after animation
+            if (typeof _getFanFrontIdx === 'function' && _getFanFrontIdx() !== clickedIdx) {
+                return; // click handler will bring to front; second click opens modal
+            }
+            const data = projectData[id] || projectData[1];
+            document.getElementById('projectModalTitle').textContent = data.title;
+            document.getElementById('projectModalDesc').textContent = data.desc;
+            document.getElementById('projectModalOverlay').querySelector('.btn-outline').href = data.demo;
+            document.getElementById('projectModalOverlay').classList.add('active');
+        }
+
+        function closeProjectModal() {
+            document.getElementById('projectModalOverlay').classList.remove('active');
+        }
+        document.getElementById('projectModalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) closeProjectModal();
+        });
+
+        // ============ CONTACT FORM ============
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('cfName').value.trim();
+            const email = document.getElementById('cfEmail').value.trim();
+            const phone = document.getElementById('cfPhone').value.trim();
+            const service = document.getElementById('cfService').value;
+            const message = document.getElementById('cfMessage').value.trim();
+            if (!name || !email || !phone || !service) return;
+            const leads = getLeads();
+            leads.push({
+                id: generateId(),
+                name,
+                email,
+                phone,
+                service,
+                message,
+                date: new Date().toISOString().split('T')[0],
+                status: 'New'
+            });
+            saveLeads(leads);
+            document.getElementById('contactForm').reset();
+            document.getElementById('contactSuccess').style.display = 'block';
+            setTimeout(() => { document.getElementById('contactSuccess').style.display = 'none'; }, 4000);
+            refreshAdminData();
+        }
+
+        // ============ ADMIN ACCESS ============
+        let adminLoginAttempts = 0;
+        let adminLockedUntil = null;
+
+        function openAdminPasswordModal() {
+            if (adminLockedUntil && Date.now() < adminLockedUntil) {
+                const remaining = Math.ceil((adminLockedUntil - Date.now()) / 1000);
+                document.getElementById('adminLockoutMsg').textContent = `Too many attempts. Try again in ${remaining}s.`;
+                document.getElementById('adminLockoutMsg').style.display = 'block';
+                document.getElementById('adminPasswordOverlay').classList.add('active');
+                document.getElementById('adminLoginBtn').disabled = true;
+                startLockoutCountdown();
+                return;
+            }
+            document.getElementById('adminPasswordInput').value = '';
+            document.getElementById('adminPasswordError').style.display = 'none';
+            document.getElementById('adminLockoutMsg').style.display = 'none';
+            document.getElementById('adminLoginBtn').disabled = false;
+            document.getElementById('adminPasswordOverlay').classList.add('active');
+            setTimeout(() => document.getElementById('adminPasswordInput').focus(), 200);
+        }
+
+        function closeAdminPasswordModal() {
+            document.getElementById('adminPasswordOverlay').classList.remove('active');
+        }
+
+        function attemptAdminLogin() {
+            if (adminLockedUntil && Date.now() < adminLockedUntil) return;
+            const input = document.getElementById('adminPasswordInput').value;
+            const correctPw = getAdminPassword();
+            if (input === correctPw) {
+                adminLoginAttempts = 0;
+                adminLockedUntil = null;
+                closeAdminPasswordModal();
+                openAdminPanel();
+            } else {
+                adminLoginAttempts++;
+                document.getElementById('adminPasswordError').textContent = 'Invalid Password';
+                document.getElementById('adminPasswordError').style.display = 'block';
+                document.getElementById('adminPasswordCard').classList.add('shake');
+                setTimeout(() => document.getElementById('adminPasswordCard').classList.remove('shake'), 500);
+                document.getElementById('adminPasswordInput').value = '';
+                if (adminLoginAttempts >= 3) {
+                    adminLockedUntil = Date.now() + 30000;
+                    document.getElementById('adminLockoutMsg').textContent = 'Too many attempts. Locked for 30 seconds.';
+                    document.getElementById('adminLockoutMsg').style.display = 'block';
+                    document.getElementById('adminLoginBtn').disabled = true;
+                    startLockoutCountdown();
+                }
+            }
+        }
+
+        function startLockoutCountdown() {
+            const interval = setInterval(() => {
+                if (!adminLockedUntil || Date.now() >= adminLockedUntil) {
+                    clearInterval(interval);
+                    adminLockedUntil = null;
+                    document.getElementById('adminLockoutMsg').style.display = 'none';
+                    document.getElementById('adminLoginBtn').disabled = false;
+                    document.getElementById('adminPasswordError').style.display = 'none';
+                } else {
+                    const remaining = Math.ceil((adminLockedUntil - Date.now()) / 1000);
+                    document.getElementById('adminLockoutMsg').textContent =
+                        `Too many attempts. Try again in ${remaining}s.`;
+                }
+            }, 500);
+        }
+
+        document.getElementById('adminPasswordOverlay').addEventListener('click', function(e) {
+            if (e.target === this) closeAdminPasswordModal();
+        });
+        document.getElementById('adminPasswordInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') attemptAdminLogin();
+            if (e.key === 'Escape') closeAdminPasswordModal();
+        });
+
+        // Keyboard shortcut
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+                e.preventDefault();
+                openAdminPasswordModal();
+            }
+            if (e.key === 'Escape') {
+                if (document.getElementById('adminPasswordOverlay').classList.contains('active')) {
+                    closeAdminPasswordModal();
+                }
+            }
+        });
+
+        // Hidden admin link
+        document.getElementById('adminHiddenLink').addEventListener('click', openAdminPasswordModal);
+
+        // ============ ADMIN PANEL ============
+        function openAdminPanel() {
+            document.getElementById('adminPanelOverlay').classList.add('active');
+            switchAdminPage('dashboard');
+            refreshAdminData();
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('adminPanelOverlay').classList.remove('active');
+            document.querySelectorAll('#adminSidebar nav a').forEach(a => a.classList.remove('active'));
+            document.querySelector('#adminSidebar nav a[data-page="dashboard"]').classList.add('active');
+        }
+
+        function switchAdminPage(page) {
+            document.querySelectorAll('.admin-page').forEach(p => p.classList.remove('active'));
+            const pageEl = document.getElementById('adminPage' + page.charAt(0).toUpperCase() + page.slice(1));
+            if (pageEl) pageEl.classList.add('active');
+            document.querySelectorAll('#adminSidebar nav a').forEach(a => a.classList.remove('active'));
+            const navLink = document.querySelector(`#adminSidebar nav a[data-page="${page}"]`);
+            if (navLink) navLink.classList.add('active');
+            refreshAdminData();
+        }
+
+        function refreshAdminData() {
+            renderDashboard();
+            renderLeadsTable();
+            renderIcpsTable();
+            renderBookingsTable();
+        }
+
+        function renderDashboard() {
+            const leads = getLeads();
+            const icps = getIcps();
+            const bookings = getBookings();
+            const contacted = leads.filter(l => l.status === 'Contacted').length;
+            const statsHtml = `
+            <div class="admin-stat-card"><div class="stat-icon"><i class="fa-solid fa-users"></i></div><div><div class="stat-val">${leads.length}</div><div class="stat-lbl">Total Leads</div></div></div>
+            <div class="admin-stat-card"><div class="stat-icon"><i class="fa-solid fa-bullseye"></i></div><div><div class="stat-val">${icps.length}</div><div class="stat-lbl">Active ICPs</div></div></div>
+            <div class="admin-stat-card"><div class="stat-icon"><i class="fa-solid fa-phone"></i></div><div><div class="stat-val">${contacted}</div><div class="stat-lbl">Contacted</div></div></div>
+            <div class="admin-stat-card"><div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div><div><div class="stat-val">${bookings.length}</div><div class="stat-lbl">Booked Calls</div></div></div>
+          `;
+            const statsContainer = document.getElementById('dashboardStats');
+            if (statsContainer) statsContainer.innerHTML = statsHtml;
+            const recentLeads = leads.slice(-5).reverse();
+            let tableHtml =
+                '<table class="admin-table"><thead><tr><th>Name</th><th>Email</th><th>Service</th><th>Date</th><th>Status</th></tr></thead><tbody>';
+            if (recentLeads.length === 0) {
+                tableHtml += '<tr><td colspan="5" class="empty-state">No leads yet.</td></tr>';
+            } else {
+                recentLeads.forEach(l => {
+                    tableHtml +=
+                        `<tr><td>${escapeHtml(l.name)}</td><td>${escapeHtml(l.email)}</td><td>${escapeHtml(l.service)}</td><td>${l.date}</td><td><span class="badge badge-${l.status.toLowerCase()}">${l.status}</span></td></tr>`;
+                });
+            }
+            tableHtml += '</tbody></table>';
+            const container = document.getElementById('dashboardRecentLeads');
+            if (container) container.innerHTML = tableHtml;
+        }
+
+        function renderLeadsTable() {
+            const leads = getLeads();
+            const container = document.getElementById('leadsTableContainer');
+            const badge = document.getElementById('leadsCountBadge');
+            if (badge) badge.textContent = leads.length;
+            let html =
+                '<table class="admin-table"><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Service</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody>';
+            if (leads.length === 0) {
+                html += '<tr><td colspan="7" class="empty-state">No leads yet. Contact form submissions will appear here.</td></tr>';
+            } else {
+                [...leads].reverse().forEach(l => {
+                    html += `
+                <tr>
+                  <td>${escapeHtml(l.name)}</td>
+                  <td>${escapeHtml(l.email)}</td>
+                  <td>${escapeHtml(l.phone)}</td>
+                  <td>${escapeHtml(l.service)}</td>
+                  <td>${l.date}</td>
+                  <td>
+                    <select onchange="updateLeadStatus('${l.id}', this.value)">
+                      <option value="New" ${l.status==='New'?'selected':''}>New</option>
+                      <option value="Contacted" ${l.status==='Contacted'?'selected':''}>Contacted</option>
+                      <option value="Closed" ${l.status==='Closed'?'selected':''}>Closed</option>
+                    </select>
+                  </td>
+                  <td><button class="btn-icon delete" onclick="deleteLead('${l.id}')" title="Delete"><i class="fa-solid fa-trash"></i></button></td>
+                </tr>`;
+                });
+            }
+            html += '</tbody></table>';
+            if (container) container.innerHTML = html;
+        }
+
+        function updateLeadStatus(id, status) {
+            const leads = getLeads();
+            const idx = leads.findIndex(l => l.id === id);
+            if (idx >= 0) { leads[idx].status = status;
+                saveLeads(leads);
+                refreshAdminData(); }
+        }
+
+        function deleteLead(id) {
+            if (!confirm('Delete this lead?')) return;
+            let leads = getLeads();
+            leads = leads.filter(l => l.id !== id);
+            saveLeads(leads);
+            refreshAdminData();
+        }
+
+        function renderIcpsTable() {
+            const icps = getIcps();
+            const container = document.getElementById('icpsTableContainer');
+            let html =
+                '<table class="admin-table"><thead><tr><th>Name</th><th>Business Type</th><th>Budget</th><th>Status</th><th>Actions</th></tr></thead><tbody>';
+            if (icps.length === 0) {
+                html += '<tr><td colspan="5" class="empty-state">No ICPs yet. Click "Add ICP" to create one.</td></tr>';
+            } else {
+                icps.forEach(icp => {
+                    html += `
+                <tr>
+                  <td>${escapeHtml(icp.name)}</td>
+                  <td>${escapeHtml(icp.businessType)}</td>
+                  <td>${escapeHtml(icp.budget)}</td>
+                  <td><span class="badge badge-${icp.status.toLowerCase()}">${icp.status}</span></td>
+                  <td>
+                    <button class="btn-icon" onclick="openIcpModal('${icp.id}')" title="Edit"><i class="fa-solid fa-pencil"></i></button>
+                    <button class="btn-icon delete" onclick="deleteIcp('${icp.id}')" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                  </td>
+                </tr>`;
+                });
+            }
+            html += '</tbody></table>';
+            if (container) container.innerHTML = html;
+        }
+
+        function openIcpModal(id) {
+            const icps = getIcps();
+            const icp = id ? icps.find(i => i.id === id) : null;
+            document.getElementById('icpEditId').value = id || '';
+            document.getElementById('icpName').value = icp ? icp.name : '';
+            document.getElementById('icpBusiness').value = icp ? icp.businessType : '';
+            document.getElementById('icpBudget').value = icp ? icp.budget : '';
+            document.getElementById('icpStatus').value = icp ? icp.status : 'New';
+            document.getElementById('icpModalTitle').textContent = id ? 'Edit ICP' : 'Add ICP';
+            document.getElementById('icpModalOverlay').classList.add('active');
+        }
+
+        function closeIcpModal() {
+            document.getElementById('icpModalOverlay').classList.remove('active');
+        }
+
+        function saveIcp() {
+            const id = document.getElementById('icpEditId').value;
+            const name = document.getElementById('icpName').value.trim();
+            const businessType = document.getElementById('icpBusiness').value.trim();
+            const budget = document.getElementById('icpBudget').value.trim();
+            const status = document.getElementById('icpStatus').value;
+            if (!name || !businessType || !budget) { alert('Please fill all fields.');
+                return; }
+            let icps = getIcps();
+            if (id) {
+                const idx = icps.findIndex(i => i.id === id);
+                if (idx >= 0) { icps[idx] = { ...icps[idx], name, businessType, budget, status }; }
+            } else {
+                icps.push({ id: generateId(), name, businessType, budget, status });
+            }
+            saveIcps(icps);
+            closeIcpModal();
+            refreshAdminData();
+        }
+
+        function deleteIcp(id) {
+            if (!confirm('Delete this ICP?')) return;
+            let icps = getIcps();
+            icps = icps.filter(i => i.id !== id);
+            saveIcps(icps);
+            refreshAdminData();
+        }
+        document.getElementById('icpModalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) closeIcpModal();
+        });
+
+        function renderBookingsTable() {
+            const bookings = getBookings();
+            const container = document.getElementById('bookingsTableContainer');
+            const badge = document.getElementById('bookingsCountBadge');
+            if (badge) badge.textContent = bookings.length;
+            let html =
+                '<table class="admin-table"><thead><tr><th>Client Name</th><th>Email</th><th>Phone</th><th>Date</th><th>Time Slot</th><th>Status</th><th>Action</th></tr></thead><tbody>';
+            if (bookings.length === 0) {
+                html +=
+                    '<tr><td colspan="7" class="empty-state">No booked calls yet. Bookings from the "Book a Call" modal appear here.</td></tr>';
+            } else {
+                [...bookings].reverse().forEach(b => {
+                    html += `
+                <tr>
+                  <td>${escapeHtml(b.name)}</td>
+                  <td>${escapeHtml(b.email)}</td>
+                  <td>${escapeHtml(b.phone || '—')}</td>
+                  <td>${b.date}</td>
+                  <td>${b.time}</td>
+                  <td>
+                    <select onchange="updateBookingStatus('${b.id}', this.value)">
+                      <option value="Pending" ${b.status==='Pending'?'selected':''}>Pending</option>
+                      <option value="Confirmed" ${b.status==='Confirmed'?'selected':''}>Confirmed</option>
+                      <option value="Done" ${b.status==='Done'?'selected':''}>Done</option>
+                    </select>
+                  </td>
+                  <td><button class="btn-icon delete" onclick="deleteBooking('${b.id}')" title="Delete"><i class="fa-solid fa-trash"></i></button></td>
+                </tr>`;
+                });
+            }
+            html += '</tbody></table>';
+            if (container) container.innerHTML = html;
+        }
+
+        function updateBookingStatus(id, status) {
+            const bookings = getBookings();
+            const idx = bookings.findIndex(b => b.id === id);
+            if (idx >= 0) { bookings[idx].status = status;
+                saveBookings(bookings);
+                refreshAdminData(); }
+        }
+
+        function deleteBooking(id) {
+            if (!confirm('Delete this booking?')) return;
+            let bookings = getBookings();
+            bookings = bookings.filter(b => b.id !== id);
+            saveBookings(bookings);
+            refreshAdminData();
+        }
+
+        function updateAdminPassword() {
+            const current = document.getElementById('setCurrentPw').value;
+            const newPw = document.getElementById('setNewPw').value;
+            const confirm = document.getElementById('setConfirmPw').value;
+            const msg = document.getElementById('settingsMsg');
+            if (current !== getAdminPassword()) {
+                msg.textContent = 'Current password is incorrect.';
+                msg.style.color = '#dc2626';
+                return;
+            }
+            if (newPw.length < 4) {
+                msg.textContent = 'New password must be at least 4 characters.';
+                msg.style.color = '#dc2626';
+                return;
+            }
+            if (newPw !== confirm) {
+                msg.textContent = 'Passwords do not match.';
+                msg.style.color = '#dc2626';
+                return;
+            }
+            saveAdminPassword(newPw);
+            msg.textContent = 'Password updated successfully!';
+            msg.style.color = '#10b981';
+            document.getElementById('setCurrentPw').value = '';
+            document.getElementById('setNewPw').value = '';
+            document.getElementById('setConfirmPw').value = '';
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+
+        // ===== 3D TESTIMONIAL CAROUSEL (MOBILE) =====
+        (function() {
+            let current = 0;
+            const total = 3;
+            let startX = 0;
+
+            function isMobile() { return window.innerWidth <= 768; }
+
+            function t3dRender() {
+                if (!isMobile()) return;
+                const cards = document.querySelectorAll('.t3d-card');
+                const dots = document.querySelectorAll('.t3d-dot');
+                cards.forEach((card, i) => {
+                    const offset = i - current;
+                    if (offset === 0) {
+                        card.style.transform = 'translateX(-50%) translateY(-50%) translateZ(0px) scale(1)';
+                        card.style.opacity = '1';
+                        card.style.zIndex = '5';
+                        card.style.borderColor = 'rgba(99,102,241,0.5)';
+                        card.style.boxShadow = '0 12px 40px rgba(99,102,241,0.2)';
+                    } else if (offset === -1 || (current === 0 && i === total - 1)) {
+                        const o = (offset === -1) ? -1 : -(total);
+                        card.style.transform = 'translateX(calc(-50% - 130px)) translateY(-50%) translateZ(-80px) scale(0.82) rotateY(18deg)';
+                        card.style.opacity = '0.45';
+                        card.style.zIndex = '2';
+                        card.style.borderColor = 'rgba(255,255,255,0.06)';
+                        card.style.boxShadow = 'none';
+                    } else if (offset === 1 || (current === total - 1 && i === 0)) {
+                        card.style.transform = 'translateX(calc(-50% + 130px)) translateY(-50%) translateZ(-80px) scale(0.82) rotateY(-18deg)';
+                        card.style.opacity = '0.45';
+                        card.style.zIndex = '2';
+                        card.style.borderColor = 'rgba(255,255,255,0.06)';
+                        card.style.boxShadow = 'none';
+                    } else {
+                        card.style.transform = 'translateX(-50%) translateY(-50%) translateZ(-160px) scale(0.65)';
+                        card.style.opacity = '0';
+                        card.style.zIndex = '1';
+                    }
+                });
+                dots.forEach((d, i) => d.classList.toggle('active', i === current));
+            }
+
+            window.t3dGo = function(idx) {
+                current = (idx + total) % total;
+                t3dRender();
+            };
+
+            function t3dNext() { t3dGo(current + 1); }
+            function t3dPrev() { t3dGo(current - 1); }
+
+            function initCarousel() {
+                const carousel = document.getElementById('t3dCarousel');
+                const dots = document.getElementById('t3dDots');
+                if (!carousel) return;
+                if (isMobile()) {
+                    carousel.style.display = 'block';
+                    if (dots) dots.style.display = 'flex';
+                }
+                t3dRender();
+
+                // Touch swipe
+                carousel.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, {passive:true});
+                carousel.addEventListener('touchend', e => {
+                    const diff = startX - e.changedTouches[0].clientX;
+                    if (Math.abs(diff) > 40) { diff > 0 ? t3dNext() : t3dPrev(); }
+                }, {passive:true});
+
+                // Auto rotate
+                setInterval(() => { if (isMobile()) t3dNext(); }, 3500);
+            }
+
+            window.addEventListener('resize', () => {
+                const carousel = document.getElementById('t3dCarousel');
+                const dots = document.getElementById('t3dDots');
+                if (carousel) carousel.style.display = isMobile() ? 'block' : 'none';
+                if (dots) dots.style.display = isMobile() ? 'flex' : 'none';
+                t3dRender();
+            });
+
+            document.addEventListener('DOMContentLoaded', initCarousel);
+        })();
+
+        // ============ INIT ============
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ensure admin password is set
+            if (!localStorage.getItem('socialintel_password')) {
+                saveAdminPassword('admin2024');
+            }
+            // Initialize calendar on booking modal open (lazy)
+            refreshAdminData();
+        });
+    </script>
+</body>
+</html>
